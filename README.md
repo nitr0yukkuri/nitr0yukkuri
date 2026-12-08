@@ -70,18 +70,6 @@ Technologies used across projects I've worked on, from interactive products and 
 
 <br />
 
-## Activity
-
-<div align="center">
-  <img src="https://typograssy.deno.dev/api?text=wa." alt="typograssy" width="100%" />
-  <br />
-  <br />
-  <a href="https://gitty-code.com/user/nitr0yukkuri">
-    <img src="https://gitty-code.com/api/badge/nitr0yukkuri.png" alt="Gitty Score" />
-  </a>
-</div>
-
-<br />
 
 <div align="right">
   <sub>Crafted with Visual Studio Code and unreasonable curiosity.</sub>
