@@ -1,11 +1,14 @@
 """Refresh a static SVG from the public Discord invite; retain it on failures."""
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 URL = "https://discord.com/api/v10/invites/ZUzsuH3cuA?with_counts=true"
 OUTPUT = Path(__file__).resolve().parents[2] / "assets" / "discord-community.svg"
 ICON = OUTPUT.with_name("discord-community-icon.svg")
+SNAPSHOT = OUTPUT.with_name("discord-community.json")
+HEARTBEAT = timedelta(minutes=90)
 
 TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" width="640" height="96" viewBox="0 0 640 96" role="img" aria-labelledby="title desc">
   <title id="title">Event Share — {count} members</title>
@@ -29,15 +32,34 @@ def render(count):
     return TEMPLATE.format(count=f"{count:,}", icon=icon)
 
 
+def snapshot_text(count, now, previous):
+    # Keep a bounded freshness heartbeat, without committing on every identical observation.
+    if isinstance(previous, dict) and previous.get("source") == "discord" and type(previous.get("count")) is int and previous["count"] == count:
+        try:
+            observed = datetime.fromisoformat(previous["updatedAt"])
+            if timedelta(0) <= now - observed < HEARTBEAT:
+                return None
+        except (KeyError, TypeError, ValueError):
+            pass
+    return json.dumps({"count": count, "updatedAt": now.isoformat(timespec="seconds"), "source": "discord"}, ensure_ascii=False, indent=2) + "\n"
+
+
 def main():
     request = Request(URL, headers={"User-Agent": "EventShareProfile/1.0", "Accept": "application/json"})
     with urlopen(request, timeout=15) as response:
         data = json.load(response)
-    svg = render(data["approximate_member_count"])
-    if OUTPUT.exists() and OUTPUT.read_text(encoding="utf-8") == svg:
-        return
+    count = data["approximate_member_count"]
+    svg = render(count)
+    try:
+        previous = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = None
+    snapshot = snapshot_text(count, datetime.now(timezone.utc), previous)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(svg, encoding="utf-8")
+    if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != svg:
+        OUTPUT.write_text(svg, encoding="utf-8")
+    if snapshot is not None:
+        SNAPSHOT.write_text(snapshot, encoding="utf-8")
 
 
 if __name__ == "__main__":

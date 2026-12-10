@@ -23,15 +23,15 @@ jobs:
           fetch-depth: 0
       - name: Refresh community member count
         run: python3 .github/scripts/update-discord-community.py
-      - name: Publish only changed card
+      - name: Publish only changed card or snapshot
         run: |
-          if git diff --quiet -- assets/discord-community.svg; then
-            echo "No member count change."
+          if git diff --quiet -- assets/discord-community.svg assets/discord-community.json; then
+            echo "No card or snapshot change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/discord-community.svg
+          git add assets/discord-community.svg assets/discord-community.json
           git commit -m "chore: update Discord community card"
           git fetch origin main
           git rebase origin/main
