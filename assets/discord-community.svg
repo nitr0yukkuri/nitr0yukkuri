@@ -1,8 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="96" viewBox="0 0 640 96" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="96" viewBox="0 0 640 96" role="img" aria-labelledby="title desc">
   <title id="title">Event Share — 221 members</title>
   <desc id="desc">Japanese tech event Discord community; approximate member count.</desc>
   <rect x=".5" y=".5" width="639" height="95" rx="16" fill="#101419" stroke="#30363d"/>
-  <image x="24" y="24" width="48" height="48" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAYFBMVEWQjvZpZ/RHQ/N5efs3N+NHRPRWLvCAfvYqKrjg3/s6TutFPu5VVapIR/T8+/sAAAA7OfJHRfRJRvRFQvJGQvLo5/tVVf9ZV/O2tfjJyPkAAP/X1vpAPvOpqPhHRvh2dfVmpgEjAAAAIHRSTlP+/lICCZcS/gP+DU0D/f4A/tQ1tGr9A/7+/gH+/v4M/qkY5iwAAAHhSURBVHjalZaHlqsgEIZHjcneu4uMBanK+7/lYgGFNUb/c5Jjmc8pDAXopB/3G5szPSgt1GQK019Pv/KWnKouG0rVCvS0qclntQ9azEBPc3JJ9cP5gOv2jvhfKFBqJJdV0h56Wl4HSONCuuFgcgG0uwOQEWh7C2iA1reAHFQKIO5vTPK2SwA0HAZtFzMEOViCp8BLVk56NjKEuWsmMhMBzx3AdbVIasaY9HciAooNMLI6FuAhgFC9E98B/eaBvQUEHgA4VO+VHQCcnQAD/gFOMpiKe+DhzMFWqA6+FgBt+JiQB5fyD+BTlq6Z1ug0R8w8yz3wWEPyw8rdp1AspcFdahZjgK/PtQkFmBM1WZyEB0IKKRBiEgkQijqHJEMUW24mBsIw75L+55J++ec6HoddXzChw7WU6dAFQFQfxOL2Pu28GBjjpIfElQYWDbUHCFkNBc8G7dtKC0tCAUgCBB9uhHhmXy+bcYK+5wUxKeBeLk7sNL7oZEIPS7ubceM2RdFFs02V9ZEr835t2ppveU+ydG3M4tWvu7+23tpPCHnC9R1u3kkpqPFOTDmF/o6LWhXTttve2BMdoIrLQX27r8N0ghjbiwn0y1nDnTnyz07K52S/nGaUO3Q0XXuiMn/S2Z7+Ak9ygEuiwja1AAAAAElFTkSuQmCC"/>
+  <g transform="translate(24 24) scale(0.75)" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#4846f4"/>
+  <path fill="#fcfbfb" fill-rule="evenodd" d="M10.5 29.5L8.75 37.75L9 43.25L10 44.5L13.25 46.75L18.25 49L20.5 49.25L22.75 46L19.25 44L20 42.75L25 44.75L30 45.5L33.5 45.5L38.5 44.75L43.5 42.75L44.5 43.75L40.75 46L43 49.25L44 49.25L47.75 48L51.5 46L54.25 43.75L54.75 42.5L54.25 33.75L51.75 25.75L47.5 18.5L42 16.25L38.25 15.5L36.5 18.5L27.75 18.5L26 15.5L22 16.25L17.75 17.75L16 19L14.5 21.25ZM38.75 29.5L40.75 29.5L41.75 30L43.75 32.75L43.75 35.5L43.25 36.75L41.5 38.5L40.25 39L39 39L37 38L36 36.75L35.25 34.5L36.25 31.25ZM23.25 29.5L26 29.75L28 31.75L28.5 33.25L28.5 35L27.5 37.25L26.5 38.25L24.75 39L22.25 38.5L20 35.5L20 33L20.5 31.75Z"/>
+</svg></g>
   <g font-family="Arial, Helvetica, sans-serif">
     <text x="88" y="44" font-size="22" font-weight="700" fill="#f0f6fc">Event Share</text>
     <text x="88" y="64" font-size="12" fill="#a3aab5">Tech Event Community</text>
