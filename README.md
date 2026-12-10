@@ -36,6 +36,20 @@ A portfolio that breathes with weather, motion, and real-time digital atmosphere
 
 <br />
 
+## Community
+
+<div align="center">
+
+<a href="https://discord.gg/ZUzsuH3cuA">
+  <img src="assets/discord-community.svg" alt="Event Share — Discord tech event community (member count updates automatically)" width="640" />
+</a>
+
+<p>カンファレンス・ハッカソン・勉強会・学生支援の情報共有コミュニティ。</p>
+
+</div>
+
+<br />
+
 ## Tech Stack
 
 Technologies used across projects I've worked on, from interactive products and real-time systems to deployment and testing.
