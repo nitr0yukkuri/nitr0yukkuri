@@ -1,18 +1,17 @@
 """Refresh a static SVG from the public Discord invite; retain it on failures."""
-import base64
 import json
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 URL = "https://discord.com/api/v10/invites/ZUzsuH3cuA?with_counts=true"
 OUTPUT = Path(__file__).resolve().parents[2] / "assets" / "discord-community.svg"
-ICON = OUTPUT.with_name("discord-community-icon.png")
+ICON = OUTPUT.with_name("discord-community-icon.svg")
 
-TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="96" viewBox="0 0 640 96" role="img" aria-labelledby="title desc">
+TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" width="640" height="96" viewBox="0 0 640 96" role="img" aria-labelledby="title desc">
   <title id="title">Event Share — {count} members</title>
   <desc id="desc">Japanese tech event Discord community; approximate member count.</desc>
   <rect x=".5" y=".5" width="639" height="95" rx="16" fill="#101419" stroke="#30363d"/>
-  <image x="24" y="24" width="48" height="48" xlink:href="data:image/png;base64,{icon}"/>
+  <g transform="translate(24 24) scale(0.75)" aria-hidden="true">{icon}</g>
   <g font-family="Arial, Helvetica, sans-serif">
     <text x="88" y="44" font-size="22" font-weight="700" fill="#f0f6fc">Event Share</text>
     <text x="88" y="64" font-size="12" fill="#a3aab5">Tech Event Community</text>
@@ -26,7 +25,7 @@ TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3
 def render(count):
     if type(count) is not int or not 0 <= count <= 100_000_000:
         raise ValueError("Invalid Discord member count")
-    icon = base64.b64encode(ICON.read_bytes()).decode("ascii")
+    icon = ICON.read_text(encoding="utf-8").strip()
     return TEMPLATE.format(count=f"{count:,}", icon=icon)
 
 
