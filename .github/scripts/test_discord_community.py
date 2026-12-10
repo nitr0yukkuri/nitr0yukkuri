@@ -14,6 +14,11 @@ spec = importlib.util.spec_from_file_location(
 )
 refresh = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(refresh)
+verify_spec = importlib.util.spec_from_file_location(
+    "verify", Path(__file__).with_name("verify-discord-publication.py")
+)
+verify = importlib.util.module_from_spec(verify_spec)
+verify_spec.loader.exec_module(verify)
 
 
 def response(count):
@@ -82,6 +87,32 @@ class RefreshTest(unittest.TestCase):
                 result = json.loads(snapshot.read_text())
                 self.assertEqual(result["count"], 222)
                 self.assertEqual(result["source"], "discord")
+
+
+class PublicationTest(unittest.TestCase):
+    def pair(self, count):
+        return json.dumps({"count": count, "source": "discord"}), refresh.render(count)
+
+    def test_pair_consistency(self):
+        self.assertEqual(verify.verify_pair(*self.pair(1234)), 1234)
+        snapshot, svg = self.pair(221)
+        with self.assertRaises(ValueError):
+            verify.verify_pair(snapshot, refresh.render(222))
+        with self.assertRaises(ValueError):
+            verify.verify_pair(snapshot, svg.replace(">221</text>", ">222</text>"))
+        with self.assertRaises(ValueError):
+            verify.verify_pair('{"count": 221, "source": "operator"}', svg)
+
+    def test_cache_retry(self):
+        old, new = self.pair(221), self.pair(230)
+        with patch.object(verify, "read_public", side_effect=[*old, *new]), patch.object(verify.time, "sleep") as sleep:
+            self.assertTrue(verify.check_ref("main", new))
+            sleep.assert_called_once_with(5)
+
+    def test_cache_timeout(self):
+        old, new = self.pair(221), self.pair(230)
+        with patch.object(verify, "read_public", side_effect=[*old, *old, *old]), patch.object(verify.time, "sleep"):
+            self.assertFalse(verify.check_ref("main", new))
 
 
 if __name__ == "__main__":

@@ -10,11 +10,13 @@ on:
       - '.github/workflows/discord-community.yml'
       - '.github/scripts/update-discord-community.py'
       - '.github/scripts/test_discord_community.py'
+      - '.github/scripts/verify-discord-publication.py'
   pull_request:
     paths:
       - '.github/workflows/discord-community.yml'
       - '.github/scripts/update-discord-community.py'
       - '.github/scripts/test_discord_community.py'
+      - '.github/scripts/verify-discord-publication.py'
 
 permissions:
   contents: read
@@ -66,3 +68,5 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
+      - name: Verify public card publication
+        run: python3 .github/scripts/verify-discord-publication.py
