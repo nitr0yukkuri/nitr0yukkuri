@@ -1,0 +1,38 @@
+name: Update Discord community card
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-readme-anniversaries
+  cancel-in-progress: false
+
+jobs:
+  update-card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Refresh community member count
+        run: python3 .github/scripts/update-discord-community.py
+      - name: Publish only changed card
+        run: |
+          if git diff --quiet -- assets/discord-community.svg; then
+            echo "No member count change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/discord-community.svg
+          git commit -m "chore: update Discord community card"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
