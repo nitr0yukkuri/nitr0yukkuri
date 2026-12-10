@@ -4,16 +4,37 @@ on:
   schedule:
     - cron: "23 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/discord-community.yml'
+      - '.github/scripts/update-discord-community.py'
+      - '.github/scripts/test_discord_community.py'
+  pull_request:
+    paths:
+      - '.github/workflows/discord-community.yml'
+      - '.github/scripts/update-discord-community.py'
+      - '.github/scripts/test_discord_community.py'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: profile-readme-anniversaries
+  group: ${{ github.event_name == 'pull_request' && format('discord-card-pr-{0}', github.ref) || 'profile-readme-anniversaries' }}
   cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: python3 .github/scripts/test_discord_community.py
   update-card:
+    if: github.event_name != 'pull_request'
+    needs: test
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -23,6 +44,15 @@ jobs:
           fetch-depth: 0
       - name: Refresh community member count
         run: python3 .github/scripts/update-discord-community.py
+      - name: Report observed snapshot
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          data = json.loads(Path('assets/discord-community.json').read_text())
+          print(f"Discord member count: {data['count']}  ")
+          print(f"Snapshot: {data['updatedAt']} ({data['source']})")
+          PY
       - name: Publish only changed card or snapshot
         run: |
           if git diff --quiet -- assets/discord-community.svg assets/discord-community.json; then
