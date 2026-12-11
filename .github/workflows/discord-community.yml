@@ -2,7 +2,7 @@ name: Update Discord community card
 
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "23,53 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
