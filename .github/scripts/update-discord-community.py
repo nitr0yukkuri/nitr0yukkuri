@@ -6,7 +6,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-URL = "https://discord.com/api/v10/invites/ZUzsuH3cuA?with_counts=true"
+URL = "https://discord.com/api/v10/invites/tkA5DDuqy5?with_counts=true"
 OUTPUT = Path(__file__).resolve().parents[2] / "assets" / "discord-community.svg"
 ICON = OUTPUT.with_name("discord-community-icon.svg")
 SNAPSHOT = OUTPUT.with_name("discord-community.json")

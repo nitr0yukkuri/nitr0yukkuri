@@ -40,7 +40,7 @@ A portfolio that breathes with weather, motion, and real-time digital atmosphere
 
 <div align="center">
 
-<a href="https://discord.gg/ZUzsuH3cuA">
+<a href="https://discord.gg/tkA5DDuqy5">
   <img src="assets/discord-community.svg" alt="Event Share — Discord tech event community (member count updates automatically)" width="640" />
 </a>
 
